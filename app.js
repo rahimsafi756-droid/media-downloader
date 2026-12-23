@@ -1,7 +1,29 @@
 'use strict'
 const $=s=>document.querySelector(s), msg=t=>$('#message').textContent=t
 const library=[], footer=$('footer')
-let db,tab=0,current,player,url,request=0
+let db,tab=0,current,player,url,request=0,album='',page='',queue=[]
+const artwork=i=>i.art?'data:image/jpeg;base64,'+i.art:'record.webp'
+const title=i=>i.track||i.name
+const albumName=i=>i.album||'Ohne Album'
+function route(){
+ page=['musikplayer','verlauf'].includes(location.hash.slice(1))?location.hash.slice(1):'downloads'
+ document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+page))
+ $('#hero').hidden=page!=='downloads'
+ $('#albums').hidden=page!=='musikplayer'
+ $('#add').hidden=page!=='musikplayer'
+ $('#heading').textContent=({musikplayer:'Meine Musik',verlauf:'Verlauf',downloads:'Meine Downloads'})[page]
+ tab=0;album='';$('#search').value=''
+ render()
+ window.scrollTo(0,0)
+}
+function stage(){
+ const i=current||filtered()[0]||library[0]
+ $('#stage').hidden=page!=='musikplayer'||!i
+ if(!i||page!=='musikplayer')return
+ $('#backdrop').src=$('#cover').src=artwork(i)
+ $('#now').textContent=title(i);$('#artist').textContent=i.artist||albumName(i)
+ $('#bigPlay').textContent=player&&!player.paused?'Ⅱ':'▶'
+}
 const open=indexedDB.open('md-web-library',1)
 open.onupgradeneeded=()=>['songs','media'].forEach(k=>open.result.createObjectStore(k))
 open.onerror=()=>msg('Lokaler Speicher ist nicht verfügbar.')
@@ -28,7 +50,10 @@ function commit(item,blob,remove=false){
  else s.put(item,item.id)
  })
 }
-function filtered(){return library.filter(i=>(tab===0||(tab===1?i.liked:i.video))&&i.name.toLowerCase().includes($('#search').value.toLowerCase()))}
+function filtered(){
+ const query=$('#search').value.toLowerCase()
+ return library.filter(i=>(tab===0||(tab===1?i.liked:tab===2?i.video:!album||albumName(i)===album))&&[i.name,i.track,i.album,i.artist].some(s=>s&&s.toLowerCase().includes(query)))
+}
 function el(tag,text,cls){
  const e=document.createElement(tag)
  e.textContent=text||''
@@ -55,14 +80,28 @@ function heart(b,i){
 function render(){
  const list=$('#list'),items=filtered()
  list.replaceChildren()
+ stage()
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)))
  $('#total').textContent=library.length+' · '+(library.reduce((n,i)=>n+i.size,0)/1e6).toFixed(1)+' MB'
  if(current)heart($('#like'),current)
  if(!items.length)list.append(el('p',library.length?'Keine Treffer.':'Importiere Musik oder Videos für die Offline-Wiedergabe.'))
+ if(tab===3){
+ if(!album){
+ const albums=new Map()
+ for(const i of items)albums.set(albumName(i),(albums.get(albumName(i))||0)+1)
+ for(const [name,n] of albums){
+ const b=button(name+' · '+n+'  ›',name,()=>{album=name;render()})
+ b.className='group';list.append(b)
+ }
+ return
+ }
+ list.append(button('‹ Alle Alben','Alle Alben',()=>{album='';render()}))
+ }
  for(const i of items){
  const row=el('div','','row'),img=el('img'),song=button('','Abspielen '+i.name,()=>play(i))
- img.src='record.webp';img.alt=''
+ img.src=artwork(i);img.alt='';img.loading='lazy';img.onclick=()=>play(i)
  song.className='song'+(current===i?' active':'')
- song.append(el('span',i.name),el('small',(i.video?'Video':'Audio')+' · '+(i.size/1e6).toFixed(1)+' MB'))
+ song.append(el('span',title(i)),el('small',(page==='verlauf'?new Date(i.time).toLocaleDateString('de-DE'):i.artist||(i.video?'Video':'Audio'))+' · '+(i.size/1e6).toFixed(1)+' MB'))
  const fav=button('','Favorit',()=>like(i));heart(fav,i)
  row.append(img,song,fav,button('↓','Kopie speichern',async()=>{
  const a=el('a');a.download=i.name;a.href=URL.createObjectURL(await read('media',i.id))
@@ -82,7 +121,8 @@ function stopPlayer(){
  if(url)URL.revokeObjectURL(url)
  footer.hidden=true;current=null;player=null;document.body.classList.remove('film')
 }
-async function play(i){
+async function play(i,keep=false){
+ if(!keep)queue=filtered().map(x=>x.id)
  if(!i)return
  stopPlayer()
  const turn=request,blob=await read('media',i.id)
@@ -91,7 +131,8 @@ async function play(i){
  player=$(i.video?'video':'audio')
  document.body.classList.toggle('film',i.video)
  footer.hidden=false;player.hidden=false
- $('#title').textContent=i.name
+ $('#title').textContent=title(i)
+ player.onplay=stage;player.onpause=stage
  player.src=url=URL.createObjectURL(blob)
  player.onended=()=>step(1,true)
  if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:i.name,artwork:[{src:'icon.png',sizes:'512x512',type:'image/png'}]})
@@ -99,16 +140,17 @@ async function play(i){
  render()
 }
 function step(d,auto=false){
- let items=filtered()
+ const ids=new Set(queue)
+ let items=library.filter(i=>ids.has(i.id))
  if(!items.includes(current))items=library
  const n=items.indexOf(current)+d
- if(!auto||n<items.length)play(items[(n+items.length)%items.length])
+ if(!auto||n<items.length)play(items[(n+items.length)%items.length],true)
 }
 async function save(blob,name){
  if(!blob.size||blob.size>256*1024*1024)throw Error('Bitte Dateien bis 256 MB verwenden.')
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('')
  if(library.some(i=>i.id===id))throw Error('Schon gespeichert.')
- const probe=el('video'),src=URL.createObjectURL(blob)
+ const probe=el(blob.type.startsWith('audio/')?'audio':'video'),src=URL.createObjectURL(blob)
  try{
  await new Promise((ok,fail)=>{
  const reject=()=>fail(Error('Keine abspielbare Mediendatei.'))
@@ -118,13 +160,14 @@ async function save(blob,name){
  probe.preload='metadata';probe.src=src
  })
  const item={id,name,size:blob.size,video:probe.videoWidth>0||blob.type.startsWith('video/'),liked:false,time:Date.now()}
- await commit(item,blob)
+ try{Object.assign(item,readTags(new Uint8Array(await blob.slice(0,1048576).arrayBuffer()),blob.size))}catch{}
+ await commit(item,blob.slice(0,blob.size,blob.type))
  library.unshift(item);render()
  } finally{URL.revokeObjectURL(src)}
 }
 async function run(tasks){
  if(!db)return msg('Lokaler Speicher noch nicht bereit.')
- const controls=[$('#pick'),$('#download button')]
+ const controls=[$('#pick'),$('#add'),$('#save')]
  controls.forEach(e=>e.disabled=true)
  let n=0,error=''
  for(const task of tasks){
@@ -134,19 +177,66 @@ async function run(tasks){
  msg(n+' gespeichert. '+(tasks.length-n? (tasks.length-n)+' übersprungen. '+error:''))
  controls.forEach(e=>e.disabled=false)
 }
-$('#pick').onclick=()=>$('#files').click()
+$('#title').onclick=()=>{location.hash='musikplayer'}
+$('#coverPlay').onclick=()=>{
+ if(!current)return play(filtered()[0]||library[0])
+ if(player.paused)player.play().catch(()=>msg('Bitte Play unten drücken.'))
+ else player.pause()
+}
+$('#add').onclick=$('#pick').onclick=()=>$('#files').click()
 $('#files').onchange=e=>{run([...e.target.files].map(f=>()=>save(f,f.name)));e.target.value=''}
+function sourceLink(value){
+ const raw=value.trim().match(/https?:\/\/[^\s<>"\u200b]+/i)?.[0]||value.trim()
+ const input=raw.replace(/[.,!;،。)]+$/u,'')
+ let u
+ try{u=new URL(/^https?:\/\//i.test(input)?input:'https://'+input)}catch{return null}
+ if(u.username||u.password||u.port||!['http:','https:'].includes(u.protocol))return null
+ const h=u.hostname.toLowerCase(),short=h==='youtu.be'||h==='www.youtu.be'
+ if(!short&&!['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(h))return null
+ u.protocol='https:'
+ const parts=u.pathname.split('/').filter(Boolean)
+ const v=short?parts[0]:['shorts','live','embed','v'].includes(parts[0])?parts[1]:u.searchParams.get('v')
+ const list=u.searchParams.get('list')
+ let target
+ if(/^[\w-]{11}$/.test(v||''))target=new URL('https://music.youtube.com/watch?v='+v)
+ if(/^[\w-]{2,200}$/.test(list||'')){
+   if(!target)target=new URL('https://music.youtube.com/playlist')
+   target.searchParams.set('list',list)
+ }
+ if(!target&&h==='music.youtube.com'&&/^\/(browse|channel|playlist|search)(\/|$)/.test(u.pathname))target=u
+ return {target:target?.href,original:u.href}
+}
+function detect(){
+ const input=$('#link').value
+ const source=sourceLink(input)
+ $('#clear').hidden=!input
+ $('#save').hidden=!!source
+ $('#hint').hidden=!!source
+ $('#guide').hidden=!source
+ const a=$('#youtube')
+ a.hidden=!source
+ if(!source){a.removeAttribute('href');$('#original').removeAttribute('href');return}
+ a.href=source.target||source.original
+ a.textContent=source.target?'YouTube Music öffnen ↗':'YouTube öffnen ↗'
+ $('#original').href=source.original
+ $('#guide strong').textContent=source.target?'Offline in YouTube Music':'YouTube-Link erkannt'
+ $('#guide p').textContent=source.target?'In YouTube Music auf „⋮“ und „Herunterladen“ tippen. Musik erfordert Premium und bleibt dort in der Mediathek.':'Für YouTube Music bitte den Link eines einzelnen Titels oder einer Playlist einfügen.'
+}
+$('#link').oninput=()=>{msg('');detect()}
+$('#clear').onclick=()=>{$('#link').value='';detect();msg('');$('#link').focus()}
 $('#download').onsubmit=e=>{
  e.preventDefault()
- const link=$('#link').value
+ detect()
+ if(!$('#youtube').hidden){$('#youtube').click();return}
+ const link=$('#link').value.trim()
  run([async()=>{
- const u=new URL(link)
+ let u;try{u=new URL(link)}catch{throw Error('Bitte einen vollständigen HTTPS-Link eingeben.')}
  if(u.protocol!=='https:'||u.username||u.password)throw Error('Direkten HTTPS-Link verwenden.')
  const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{throw Error('Anbieter blockiert den Zugriff oder ist offline. Alternativ Datei importieren.')})
  if(!r.ok||/html|mpegurl/i.test(r.headers.get('content-type')||''))throw Error('Direkte Mediendatei erforderlich.')
  if(+r.headers.get('content-length')>256*1024*1024)throw Error('Maximal 256 MB.')
  await save(await r.blob(),decodeURIComponent(u.pathname.split('/').pop()||'Medium'))
- $('#link').value=''
+ $('#link').value='';detect()
  }])
 }
 $('#install').onclick=()=>$('#help').showModal()
@@ -156,9 +246,46 @@ $('#prev').onclick=()=>step(-1)
 $('#next').onclick=()=>step(1)
 $('#like').onclick=()=>like(current)
 document.querySelectorAll('nav button').forEach((b,i,all)=>b.onclick=()=>{
- tab=i;all.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));render()
+ album='';tab=i;all.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));render()
 })
 if('mediaSession' in navigator)for(const [name,d] of [['nexttrack',1],['previoustrack',-1]]){
  try{navigator.mediaSession.setActionHandler(name,()=>step(d))}catch{}
 }
+window.addEventListener('hashchange',route)
+window.addEventListener('pageshow',detect)
+route()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>msg('Offline-Start derzeit nicht verfügbar.'))
+
+
+const syn = (a) => a.reduce((s, v) => 128 * s + v, 0);
+function readTags(a, size) {
+  const t = {};
+  if (a.length < 10 || a[0] !== 73 || a[1] !== 68 || a[2] !== 51 || ![3, 4].includes(a[3])) return t;
+  const end = 10 + syn(a.subarray(6, 10));
+  let p = 10;
+  while (p + 10 <= Math.min(a.length, end)) {
+    const id = String.fromCharCode(...a.subarray(p, p + 4));
+    const len = a[3] === 4 ? syn(a.subarray(p + 4, p + 8)) : new DataView(a.buffer, a.byteOffset + p + 4).getUint32(0);
+    p += 10;
+    if (!len || p + len > Math.min(a.length, end)) break;
+    const f = a.subarray(p, p + len);
+    const key = { TIT2: "track", TALB: "album", TPE1: "artist", TCON: "genre", TDRC: "year" }[id];
+    if (key && f[0] < 4) t[key] = new TextDecoder(["latin1", "utf-16", "utf-16be", "utf-8"][f[0]]).decode(f.subarray(1)).replaceAll("\0", " ").trim().slice(0, 500);
+    if (id === "APIC") {
+      const start = f.findIndex((v, i) => v === 255 && f[i + 1] === 216 && f[i + 2] === 255);
+      if (start >= 0 && len < 512e3) {
+        let binary = "";
+        for (let i = start; i < f.length; i += 8192) binary += String.fromCharCode(...f.subarray(i, i + 8192));
+        t.art = btoa(binary);
+      }
+    }
+    p += len;
+  }
+  const b = a.subarray(end);
+  if (b.length >= 4 && b[0] === 255 && (b[1] & 254) === 250) {
+    t.sampleRate = [44100, 48e3, 32e3][b[2] >> 2 & 3];
+    t.bitrate = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320][b[2] >> 4];
+    if (t.bitrate) t.duration = Math.round((size - end) * 8 / (1e3 * t.bitrate));
+  }
+  return t;
+}

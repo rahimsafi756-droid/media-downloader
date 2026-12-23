@@ -4,16 +4,28 @@
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="app.css">
 <script defer src="app.js"></script></head><body>
-<header><img alt="" src="icon.png" width="35" height="35"><strong>Media Downloader</strong><button id="install">Installieren</button></header>
+<header><img alt="" src="icon.png" width="32" height="32"><strong>Media Downloader</strong><button id="install">Installieren</button></header>
+<div id="menu"><a href="#downloads">Downloads</a><a href="#musikplayer">Musikplayer</a><a href="#verlauf">Verlauf</a></div>
 <dialog id="help"><h2>App installieren</h2><p>Auf dem iPhone in Safari öffnen. Im Menü auf „Teilen“ und „Zu Home-Bildschirm hinzufügen“ tippen. Wenn angeboten, „Als Web-App öffnen“ aktivieren und „Hinzufügen“ wählen.</p><p>Auf Android oder am PC im Browsermenü „App installieren“ wählen, falls verfügbar.</p><p>Öffne danach die App über das neue Symbol und importiere dort deine Medien. Browser und App können getrennte Speicher haben.</p><form method="dialog"><button>Verstanden</button></form></dialog>
-<main><section><h1>Neuer Download</h1><form id="download"><input id="link" type="url" aria-label="Direkter Medienlink" placeholder="Direkter HTTPS-Medienlink" required><button>Laden ↓</button></form>
-<button id="pick">＋ Dateien importieren</button><input hidden multiple type="file" accept="audio/*,video/*,.m4a,.mp3,.mp4,.mov" id="files">
-<p id="message" role="status">Für freigegebene Audio- und Videodateien.</p></section>
-<h2>Meine Medien <small id="total"></small></h2>
-<nav><button aria-pressed="true">Alle</button><button>♡ Favoriten</button><button>Videos</button></nav>
-<input type="search" id="search" placeholder="Titel suchen" aria-label="Titel suchen">
+
+<main>
+<section id="hero">
+<h1>Neuer Download</h1>
+<form id="download">
+<div id="field"><input id="link" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="none" aria-label="Medienlink" placeholder="Musik- oder Videolink einfügen" required><button id="clear" type="button" aria-label="Link löschen" hidden>×</button></div>
+<div class="actions"><button id="save">↓ Herunterladen</button><a class="primary" id="youtube" target="_blank" rel="noopener noreferrer" hidden>YouTube Music öffnen ↗</a><button type="button" id="pick">＋ Import</button></div></form>
+<input hidden multiple type="file" accept="audio/*,video/*,.m4a,.mp3,.mp4,.mov,.wav" id="files">
+<div id="guide" hidden><strong>Offline in YouTube Music</strong><p>Öffne den Titel oder die Playlist. Tippe dort auf „⋮“ und „Herunterladen“. Für Musik brauchst du Premium. Die Downloads findest du in YouTube Music unter „Mediathek“.</p><a id="original" target="_blank" rel="noopener noreferrer">Original öffnen ↗</a></div>
+<p id="hint">Direkte Dateien hier speichern oder YouTube-Links in YouTube Music öffnen.</p>
+</section>
+<p id="message" role="status"></p>
+<section id="stage" hidden><img id="backdrop" alt=""><button id="coverPlay" aria-label="Ausgewählten Titel abspielen"><img id="cover" alt=""><span id="bigPlay">▶</span></button><div id="now"></div><small id="artist"></small></section>
+<div class="heading"><h2 id="heading">Meine Downloads</h2><button id="add" hidden>＋ Import</button></div>
+<small id="total"></small>
+<nav><button aria-pressed="true">Alle</button><button>♡ Favoriten</button><button>Videos</button><button id="albums" hidden>Alben</button></nav>
+<input type="search" id="search" placeholder="Titel oder Künstler suchen" aria-label="Titel oder Künstler suchen">
 <div id="list"></div>
-<details><summary>Speicher & Datenschutz</summary>Deine Dateien bleiben im lokalen App-Speicher dieses Geräts. Beim Löschen der Website-Daten oder bei Speichermangel können sie verloren gehen. Bewahre Originale separat auf. GitHub Pages liefert die App aus. Beim Laden eines Links kontaktiert dein Gerät den jeweiligen Anbieter. Nur eigene oder freigegebene Dateien verwenden. Plattformseiten und geschützte Streams werden nicht unterstützt.</details>
+<details><summary>Speicher & Datenschutz</summary>Deine Dateien bleiben auf diesem Gerät. Sichere Originale separat. GitHub Pages liefert die App aus. Direkte Medienlinks kontaktieren den Anbieter und müssen für den Browser freigegeben sein (bis 256 MB). YouTube-Links öffnen einen externen Dienst. Dort gespeicherte Titel bleiben in der jeweiligen App. Nur eigene oder freigegebene Medien verwenden.</details>
 </main>
-<footer hidden><div><div class="controls"><strong id="title"></strong><button id="like" aria-label="Favorit">♡</button><button id="prev" aria-label="Zurück">◀</button><button id="next" aria-label="Weiter">▶</button><button id="close" aria-label="Schließen">×</button></div>
-<audio controls></audio><video controls playsinline hidden></video></div></footer></body></html>
+<footer hidden><div><div class="controls"><button id="title"></button><button id="like" aria-label="Favorit">♡</button><button id="prev" aria-label="Zurück">◀</button><button id="next" aria-label="Weiter">▶</button><button id="close" aria-label="Schließen">×</button></div>
+<audio controls hidden></audio><video controls playsinline hidden></video></div></footer></body></html>
