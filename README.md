@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://rahimsafi756-droid.github.io/media-downloader/download/#android"><img src="https://img.shields.io/badge/Android-1.10-003d37?style=for-the-badge&logo=android&logoColor=white" alt="Android 1.10"></a>
-  <a href="https://rahimsafi756-droid.github.io/media-downloader/download/#windows"><img src="https://img.shields.io/badge/Windows-1.11-003d37?style=for-the-badge" alt="Windows 1.11"></a>
+  <a href="https://rahimsafi756-droid.github.io/media-downloader/download/#windows"><img src="https://img.shields.io/badge/Windows-1.12-003d37?style=for-the-badge" alt="Windows 1.12"></a>
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ Media Downloader speichert Musik und Videos auf deinem Gerät und spielt sie ohn
 | Gerät | Version | Voraussetzung | Download |
 | --- | --- | --- | --- |
 | Android | 1.10 | Android 8 oder neuer, ARM-Prozessor | [APK (100 MB)](https://rahimsafi756-droid.github.io/media-downloader/download/#android) |
-| Windows | 1.11 | Windows 10 oder 11, 64 Bit | [Setup (153 MB)](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.11/Media-Downloader-Setup.exe) |
+| Windows | 1.12 | Windows 10 oder 11, 64 Bit | [Setup (153 MB)](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.12/Media-Downloader-Setup.exe) |
 | iPhone und iPad | | | Coming soon |
 | Mac | | | Coming soon |
 | Linux und Chromebook | | | Coming soon |
@@ -55,7 +55,7 @@ Media Downloader speichert Musik und Videos auf deinem Gerät und spielt sie ohn
 
 ### Windows
 
-1. [Setup herunterladen](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.11/Media-Downloader-Setup.exe) und öffnen.
+1. [Setup herunterladen](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.12/Media-Downloader-Setup.exe) und öffnen.
 2. Zeigt Windows „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken. Die Meldung erscheint, weil die Datei nicht digital signiert ist.
 3. „Installieren“ anklicken. Danach öffnet sich die App.
 
@@ -68,6 +68,12 @@ Python, FFmpeg und Node.js sind enthalten. Administratorrechte sind nicht nötig
 3. „Installieren“ wählen und die App öffnen.
 
 ## Fragen und Antworten
+
+<details>
+<summary><b>Welche Version habe ich?</b></summary>
+<br>
+Öffne in der App die Einstellungen. Ab Version 1.12 steht die Nummer dort ganz oben.
+</details>
 
 <details>
 <summary><b>Wie aktualisiere ich die App?</b></summary>
