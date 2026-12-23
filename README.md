@@ -1,7 +1,13 @@
 # Media Downloader
 
-[App öffnen](https://rahimsafi756-droid.github.io/media-downloader/)
+## [App für dein Gerät herunterladen](https://rahimsafi756-droid.github.io/media-downloader/download/)
 
-Auf dem iPhone in Safari über Teilen → Zu Home-Bildschirm hinzufügen installieren. Erst über das neue Symbol öffnen, dann Dateien importieren. Nach dem ersten vollständigen Laden ist Offline-Nutzung möglich. Bewahre Originale separat auf.
+Öffne die Downloadseite und wähle dein Gerät aus. Dort findest du auch die Anleitung und alle benötigten Programme. Kein GitHub-Konto erforderlich.
 
-Die Web-App speichert Musik und Videos lokal in IndexedDB. Direkte HTTPS-Downloads erfordern die Freigabe durch den Medienserver (CORS). Nur eigene oder freigegebene Medien verwenden. Kein Plattform-Downloader, keine Synchronisation, keine native IPA.
+- [Android · signierte APK](https://rahimsafi756-droid.github.io/media-downloader/download/#android)
+- [Windows · Desktop-Paket](https://rahimsafi756-droid.github.io/media-downloader/download/#windows)
+- [iPhone und iPad · Web-App](https://rahimsafi756-droid.github.io/media-downloader/download/#ios)
+- [Mac · Desktop-Paket](https://rahimsafi756-droid.github.io/media-downloader/download/#mac)
+- [Linux, Chromebook und andere Geräte · Web-App öffnen](https://rahimsafi756-droid.github.io/media-downloader/)
+
+Für die Installation brauchst du den GitHub-Quellcode nicht. Die Musik bleibt auf deinem Gerät. Sichere deine Originaldateien separat. Nur eigene oder freigegebene Medien verwenden.

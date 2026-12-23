@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfaf4"><meta name="referrer" content="no-referrer">
+<title>Media Downloader · App herunterladen</title>
+<link rel="icon" href="../icon.png">
+<style>
+*{box-sizing:border-box}body{background:#fcfaf4;color:#003d37;font:16px/1.5 system-ui;margin:0 auto;padding:0 20px 50px;max-width:1070px}
+header,header a,.action,h2,footer{display:flex;align-items:center;gap:10px}header{height:76px;justify-content:space-between}header strong{font-size:21px;letter-spacing:-.9px}a{color:#00695f;text-underline-offset:3px}header a{text-decoration:none;font-weight:650;font-size:14px}header img{border-radius:9px}header a:first-child{color:#003d37}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#d7f4e4,#afe0cc);border-radius:24px;padding:42px}
+.hero img{width:42%;position:absolute;right:-1%;top:50%;transform:translateY(-50%);filter:drop-shadow(0 22px 15px #003d3730)}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4.6vw,57px);letter-spacing:-.05em;line-height:1.06;margin-bottom:16px}
+.hero div{position:relative;max-width:62%}.hero p{max-width:430px;color:#26544b}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article,aside{border:1px solid #d2dcd4;border-radius:19px;background:#fffefa;padding:24px}
+article{display:flex;flex-direction:column}h2{font-size:21px;letter-spacing:-.6px;margin-bottom:14px}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+h2 span{font-size:12px;color:#34665b;background:#e4f5ec;margin-left:auto;border-radius:20px;padding:5px 10px;letter-spacing:0}
+article p,details,aside,footer{color:#45605a;font-size:14px}article p{flex:1;margin-bottom:20px}
+.action{color:white;background:#003d37;border-radius:12px;padding:13px 14px;justify-content:center;text-decoration:none;font-weight:660;font-size:15px}.action svg{width:20px;height:20px}.action:hover{background:#007565}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;color:#00695f;padding:5px 0}ol{padding-left:20px;margin:8px 0}li+li{margin-top:7px}
+aside h2{color:#003d37}aside a{display:inline-block;margin-top:10px;font-weight:650}footer{margin-top:20px;justify-content:space-between;flex-wrap:wrap;font-size:13px}footer p{width:100%}
+@media(max-width:720px){body{padding:0 14px 40px}section{grid-template-columns:1fr;gap:12px;margin:14px 0}.hero,article,aside{padding:19px}.hero div{max-width:100%}.hero img{width:42%;top:50px;right:-5%}h1{max-width:70%;font-size:clamp(25px,6.7vw,34px);min-height:64px}.hero p{font-size:14px}header strong{font-size:17px}header a{font-size:13px}header{height:64px}h2{font-size:19px}}
+</style></head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol><symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol></svg>
+<header><a href="./"><img src="../icon.png" width="32" height="32" alt=""><strong>Media Downloader</strong></a><a href="../">Web-App öffnen ↗</a></header>
+<main><div class="hero"><img alt="" src="../record.webp"><div><h1>App für dein Gerät</h1><p>Wähle dein Gerät und speichere Musik und Videos für unterwegs. Deine Mediathek bleibt bei dir. Kein Konto nötig.</p></div></div>
+<section>
+<article id="android"><h2><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Android<span>APK · 99,9 MB</span></h2>
+<p>Version 1.10 für Handys und Tablets mit ARM-Prozessor ab Android 8. Die App läuft eigenständig ohne PC.</p>
+<a class="action" href="https://drive.usercontent.google.com/download?id=11JC-7TxXxcMlgb937pdmF5eOD5lwRC0f&amp;export=download&amp;confirm=t"><svg><use href="#down"/></svg>APK herunterladen</a>
+<details><summary>So installierst du die APK</summary>Die signierte APK wird über Google Drive bereitgestellt. Öffne sie im Download-Ordner und prüfe die Installationsabfrage von Android. Bei einem Update die alte App installiert lassen. <a href="https://drive.google.com/file/d/11JC-7TxXxcMlgb937pdmF5eOD5lwRC0f/view">In Drive öffnen</a></details></article>
+<article id="windows"><h2><svg viewBox="0 0 24 24"><path d="M3 5 21 2v20L3 19zM11 4v16M3 12h18"/></svg>Windows<span>ZIP · 326 KB</span></h2>
+<p>Desktop-Player mit Playlist-Downloads und ZIP-Export. Erfordert Python ab 3.11, FFmpeg, Node.js sowie Edge oder Chrome.</p>
+<a class="action" download href="Media-Downloader-Windows.zip"><svg><use href="#down"/></svg>Windows-Paket laden</a>
+<details><summary>Einrichtung und benötigte Programme</summary><ol>
+<li>ZIP vollständig entpacken und „Zuerst lesen.txt“ öffnen.</li><li>Fehlende Programme installieren. <a href="https://www.python.org/downloads/windows/">Python mit pip und Tk</a>, <a href="https://ffmpeg.org/download.html">FFmpeg mit ffprobe</a> und <a href="https://nodejs.org/">Node.js LTS</a> müssen über PATH erreichbar sein.</li>
+<li>Einrichten.cmd für die zusätzlichen Module ausführen. Danach Media Downloader.exe im selben Ordner starten. Der Windows-Starter ist nicht digital signiert.</li></ol></details></article>
+<article id="ios"><h2><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-4 14h4"/></svg>iPhone &amp; iPad<span>Web-App</span></h2>
+<p>In Safari öffnen und über „Teilen“ zum Home-Bildschirm hinzufügen. Starte die App über das neue Symbol, bevor du Dateien importierst.</p>
+<a class="action" href="../"><svg><use href="#open"/></svg>Web-App öffnen</a>
+<details><summary>Was kann die Web-App?</summary>Lokaler Import, Favoriten und Offline-Wiedergabe. Direkte HTTPS-Mediendateien bis 256 MB, wenn der Anbieter den Zugriff erlaubt. Keine Downloads von Plattformseiten. Die Originale separat sichern, weil Browserdaten gelöscht werden können.</details></article>
+<article id="mac"><h2><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></svg>Mac<span>ZIP · 312 KB</span></h2>
+<p>Desktop-Version im lokalen Browser mit Playlist- und ZIP-Funktionen. Erfordert Python ab 3.11, FFmpeg und Node.js.</p>
+<a class="action" download href="Media-Downloader-Mac-Desktop.zip"><svg><use href="#down"/></svg>Mac-Paket laden</a>
+<details><summary>So startest du die Desktop-Version</summary>ZIP entpacken und „Lies mich.txt“ lesen. Mit <a href="https://brew.sh/de/">Homebrew</a> lassen sich die Werkzeuge über <code>brew install python ffmpeg node</code> einrichten. Start.command öffnen und das Terminalfenster während der Nutzung geöffnet lassen.</details></article>
+</section>
+<aside><h2>Linux, Chromebook und weitere Geräte</h2>In einem aktuellen Browser mit lokalem Speicher kannst du die Web-App verwenden. Je nach Browser ist im Menü auch „App installieren“ verfügbar. Die Web-App unterstützt direkte Medienlinks und lokale Dateien.<br><a href="../">Im Browser starten ↗</a></aside>
+<details><summary>Optional für Windows · Chrome-Erweiterung</summary>Übergibt einen Link an die laufende Windows-App. <a download href="Media-Downloader-Chrome.zip">Erweiterung laden</a>. ZIP entpacken und in Chrome unter Erweiterungen im Entwicklermodus „Entpackte Erweiterung laden“ wählen.</details>
+</main><footer><strong>Media Downloader</strong><a href="SHA256.txt">SHA-256-Prüfsummen</a><p>Nur eigene oder zum Download freigegebene Medien verwenden. Die Unterstützung einzelner Links hängt vom Anbieter ab.</p></footer>
+</body></html>
