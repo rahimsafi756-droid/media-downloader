@@ -1,0 +1,19 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Media Downloader</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003d37"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script></head><body>
+<header><img alt="" src="icon.png" width="35" height="35"><strong>Media Downloader</strong><button id="install">Installieren</button></header>
+<dialog id="help"><h2>App installieren</h2><p>Auf dem iPhone in Safari öffnen. Im Menü auf „Teilen“ und „Zu Home-Bildschirm hinzufügen“ tippen. Wenn angeboten, „Als Web-App öffnen“ aktivieren und „Hinzufügen“ wählen.</p><p>Auf Android oder am PC im Browsermenü „App installieren“ wählen, falls verfügbar.</p><p>Öffne danach die App über das neue Symbol und importiere dort deine Medien. Browser und App können getrennte Speicher haben.</p><form method="dialog"><button>Verstanden</button></form></dialog>
+<main><section><h1>Neuer Download</h1><form id="download"><input id="link" type="url" aria-label="Direkter Medienlink" placeholder="Direkter HTTPS-Medienlink" required><button>Laden ↓</button></form>
+<button id="pick">＋ Dateien importieren</button><input hidden multiple type="file" accept="audio/*,video/*,.m4a,.mp3,.mp4,.mov" id="files">
+<p id="message" role="status">Für freigegebene Audio- und Videodateien.</p></section>
+<h2>Meine Medien <small id="total"></small></h2>
+<nav><button aria-pressed="true">Alle</button><button>♡ Favoriten</button><button>Videos</button></nav>
+<input type="search" id="search" placeholder="Titel suchen" aria-label="Titel suchen">
+<div id="list"></div>
+<details><summary>Speicher & Datenschutz</summary>Deine Dateien bleiben im lokalen App-Speicher dieses Geräts. Beim Löschen der Website-Daten oder bei Speichermangel können sie verloren gehen. Bewahre Originale separat auf. GitHub Pages liefert die App aus. Beim Laden eines Links kontaktiert dein Gerät den jeweiligen Anbieter. Nur eigene oder freigegebene Dateien verwenden. Plattformseiten und geschützte Streams werden nicht unterstützt.</details>
+</main>
+<footer hidden><div><div class="controls"><strong id="title"></strong><button id="like" aria-label="Favorit">♡</button><button id="prev" aria-label="Zurück">◀</button><button id="next" aria-label="Weiter">▶</button><button id="close" aria-label="Schließen">×</button></div>
+<audio controls></audio><video controls playsinline hidden></video></div></footer></body></html>
