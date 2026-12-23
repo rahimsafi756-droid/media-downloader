@@ -146,7 +146,7 @@ function step(d,auto=false){
  const n=items.indexOf(current)+d
  if(!auto||n<items.length)play(items[(n+items.length)%items.length],true)
 }
-async function save(blob,name){
+async function save(blob,name,videoId){
  if(!blob.size||blob.size>256*1024*1024)throw Error('Bitte Dateien bis 256 MB verwenden.')
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('')
  if(library.some(i=>i.id===id))throw Error('Schon gespeichert.')
@@ -159,7 +159,7 @@ async function save(blob,name){
  probe.onerror=()=>{clearTimeout(timer);reject()}
  probe.preload='metadata';probe.src=src
  })
- const item={id,name,size:blob.size,video:probe.videoWidth>0||blob.type.startsWith('video/'),liked:false,time:Date.now()}
+ const item={id,name,videoId,size:blob.size,video:probe.videoWidth>0||blob.type.startsWith('video/'),liked:false,time:Date.now()}
  try{Object.assign(item,readTags(new Uint8Array(await blob.slice(0,1048576).arrayBuffer()),blob.size))}catch{}
  await commit(item,blob.slice(0,blob.size,blob.type))
  library.unshift(item);render()
@@ -167,15 +167,17 @@ async function save(blob,name){
 }
 async function run(tasks){
  if(!db)return msg('Lokaler Speicher noch nicht bereit.')
- const controls=[$('#pick'),$('#add'),$('#save')]
+ if($('#link').disabled)return
+ const controls=[$('#pick'),$('#add'),$('#save'),$('#link'),$('#clear')]
  controls.forEach(e=>e.disabled=true)
  let n=0,error=''
  for(const task of tasks){
  msg('Speichern … '+(n+1)+' / '+tasks.length)
  try{await task();n++}catch(e){error=e.name==='QuotaExceededError'?'Zu wenig Speicher.':e.message}
  }
- msg(n+' gespeichert. '+(tasks.length-n? (tasks.length-n)+' übersprungen. '+error:''))
+ msg(tasks.length===1&&error?error:n+' gespeichert. '+(tasks.length-n? (tasks.length-n)+' übersprungen. '+error:''))
  controls.forEach(e=>e.disabled=false)
+ detect()
 }
 $('#title').onclick=()=>{location.hash='musikplayer'}
 $('#coverPlay').onclick=()=>{
@@ -196,39 +198,56 @@ function sourceLink(value){
  u.protocol='https:'
  const parts=u.pathname.split('/').filter(Boolean)
  const v=short?parts[0]:['shorts','live','embed','v'].includes(parts[0])?parts[1]:u.searchParams.get('v')
- const list=u.searchParams.get('list')
- let target
- if(/^[\w-]{11}$/.test(v||''))target=new URL('https://music.youtube.com/watch?v='+v)
- if(/^[\w-]{2,200}$/.test(list||'')){
-   if(!target)target=new URL('https://music.youtube.com/playlist')
-   target.searchParams.set('list',list)
- }
- if(!target&&h==='music.youtube.com'&&/^\/(browse|channel|playlist|search)(\/|$)/.test(u.pathname))target=u
- return {target:target?.href,original:u.href}
+ return {id:/^[\w-]{11}$/.test(v||'')?v:null}
+}
+async function loadAudio(id){
+ if(library.some(i=>i.videoId===id))throw Error('Schon gespeichert.')
+ msg('Ton wird geprüft …')
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),60000)
+ try{
+   const r=await fetch('https://media-downloader-audio-756.vercel.app/api/audio',{
+     method:'POST',body:id,credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+   })
+   if(!r.ok){
+     const reason=await r.text()
+     if(reason==='blocked')throw Error('YouTube blockiert den Download über den Server.')
+     if(reason==='busy')throw Error('Dienst ausgelastet. Bitte später erneut versuchen.')
+     if(reason==='size')throw Error('Die Audiodatei ist zu groß oder ungeeignet.')
+     if(r.status===422)throw Error('Für diesen Titel ist kein verfügbarer M4A-Ton abrufbar.')
+     throw Error('Der Audiodienst konnte die Datei nicht laden.')
+   }
+   const expected=Number(r.headers.get('X-Size'))
+   if(!Number.isSafeInteger(expected)||expected<=0||expected>24*1024*1024||!r.headers.get('Content-Type')?.startsWith('audio/mp4'))throw Error('Ungültige Audioantwort.')
+   msg('Audio wird geladen …')
+   const blob=await r.blob()
+   if(blob.size!==expected)throw Error('Download unterbrochen. Bitte erneut versuchen.')
+   const name=decodeURIComponent(r.headers.get('X-Track')||id).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')
+   await save(blob,name+'.m4a',id)
+ }catch(e){
+   if(e.name==='AbortError'||e.name==='TypeError')throw Error('Audiodienst nicht erreichbar. Bitte erneut versuchen.')
+   throw e
+ }finally{clearTimeout(timer)}
 }
 function detect(){
  const input=$('#link').value
  const source=sourceLink(input)
  $('#clear').hidden=!input
- $('#save').hidden=!!source
- $('#hint').hidden=!!source
- $('#guide').hidden=!source
- const a=$('#youtube')
- a.hidden=!source
- if(!source){a.removeAttribute('href');$('#original').removeAttribute('href');return}
- a.href=source.target||source.original
- a.textContent=source.target?'YouTube Music öffnen ↗':'YouTube öffnen ↗'
- $('#original').href=source.original
- $('#guide strong').textContent=source.target?'Offline in YouTube Music':'YouTube-Link erkannt'
- $('#guide p').textContent=source.target?'In YouTube Music auf „⋮“ und „Herunterladen“ tippen. Musik erfordert Premium und bleibt dort in der Mediathek.':'Für YouTube Music bitte den Link eines einzelnen Titels oder einer Playlist einfügen.'
+ $('#save').disabled=$('#link').disabled||!!(source&&!source.id)
+ $('#save').textContent=source?'↓ Musik laden':'↓ Herunterladen'
+ $('#hint').textContent=!source?'Nur eigene oder freigegebene Medien.':source.id?'YouTube · M4A über Vercel · derzeit häufig blockiert':'Nur einzelne YouTube-Titel verfügbar.'
 }
 $('#link').oninput=()=>{msg('');detect()}
 $('#clear').onclick=()=>{$('#link').value='';detect();msg('');$('#link').focus()}
 $('#download').onsubmit=e=>{
  e.preventDefault()
  detect()
- if(!$('#youtube').hidden){$('#youtube').click();return}
  const link=$('#link').value.trim()
+ const source=sourceLink(link)
+ if(source){
+   if(source.id)run([async()=>{await loadAudio(source.id);$('#link').value=''}])
+   return
+ }
  run([async()=>{
  let u;try{u=new URL(link)}catch{throw Error('Bitte einen vollständigen HTTPS-Link eingeben.')}
  if(u.protocol!=='https:'||u.username||u.password)throw Error('Direkten HTTPS-Link verwenden.')

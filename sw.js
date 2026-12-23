@@ -1,4 +1,4 @@
-const key='md-offline-2'
+const key='md-offline-3'
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','app.css','app.js','icon.png','record.webp','app.webmanifest'].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('md-offline-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{

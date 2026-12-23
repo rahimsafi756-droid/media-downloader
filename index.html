@@ -13,10 +13,9 @@
 <h1>Neuer Download</h1>
 <form id="download">
 <div id="field"><input id="link" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="none" aria-label="Medienlink" placeholder="Musik- oder Videolink einfügen" required><button id="clear" type="button" aria-label="Link löschen" hidden>×</button></div>
-<div class="actions"><button id="save">↓ Herunterladen</button><a class="primary" id="youtube" target="_blank" rel="noopener noreferrer" hidden>YouTube Music öffnen ↗</a><button type="button" id="pick">＋ Import</button></div></form>
+<div class="actions"><button id="save">↓ Herunterladen</button><button type="button" id="pick">＋ Import</button></div></form>
 <input hidden multiple type="file" accept="audio/*,video/*,.m4a,.mp3,.mp4,.mov,.wav" id="files">
-<div id="guide" hidden><strong>Offline in YouTube Music</strong><p>Öffne den Titel oder die Playlist. Tippe dort auf „⋮“ und „Herunterladen“. Für Musik brauchst du Premium. Die Downloads findest du in YouTube Music unter „Mediathek“.</p><a id="original" target="_blank" rel="noopener noreferrer">Original öffnen ↗</a></div>
-<p id="hint">Direkte Dateien hier speichern oder YouTube-Links in YouTube Music öffnen.</p>
+<p id="hint">Nur eigene oder freigegebene Medien.</p>
 </section>
 <p id="message" role="status"></p>
 <section id="stage" hidden><img id="backdrop" alt=""><button id="coverPlay" aria-label="Ausgewählten Titel abspielen"><img id="cover" alt=""><span id="bigPlay">▶</span></button><div id="now"></div><small id="artist"></small></section>
@@ -25,7 +24,7 @@
 <nav><button aria-pressed="true">Alle</button><button>♡ Favoriten</button><button>Videos</button><button id="albums" hidden>Alben</button></nav>
 <input type="search" id="search" placeholder="Titel oder Künstler suchen" aria-label="Titel oder Künstler suchen">
 <div id="list"></div>
-<details><summary>Speicher & Datenschutz</summary>Deine Dateien bleiben auf diesem Gerät. Sichere Originale separat. GitHub Pages liefert die App aus. Direkte Medienlinks kontaktieren den Anbieter und müssen für den Browser freigegeben sein (bis 256 MB). YouTube-Links öffnen einen externen Dienst. Dort gespeicherte Titel bleiben in der jeweiligen App. Nur eigene oder freigegebene Medien verwenden.</details>
+<details><summary>Speicher & Datenschutz</summary>Deine Mediathek liegt auf diesem Gerät. Sichere Originale separat. GitHub Pages liefert die App aus. Direkte Medienlinks kontaktieren den Anbieter und müssen für den Browser freigegeben sein (bis 256 MB). Für einzelne YouTube-Titel sendet die App nach dem Antippen nur die Video-ID an unseren Vercel-Dienst. Er fragt den Ton bei YouTube ab und überträgt verfügbare M4A-Dateien bis 24 MB und 20 Minuten. YouTube kann die Anfrage blockieren. Nur eigene oder freigegebene Medien verwenden.</details>
 </main>
 <footer hidden><div><div class="controls"><button id="title"></button><button id="like" aria-label="Favorit">♡</button><button id="prev" aria-label="Zurück">◀</button><button id="next" aria-label="Weiter">▶</button><button id="close" aria-label="Schließen">×</button></div>
 <audio controls hidden></audio><video controls playsinline hidden></video></div></footer></body></html>
