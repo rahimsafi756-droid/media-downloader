@@ -1,10 +1,11 @@
 <p align="center">
-  <a href="https://rahimsafi756-droid.github.io/media-downloader/download/"><img src="download/banner.webp" alt="Media Downloader für Android und Windows"></a>
+  <a href="https://rahimsafi756-droid.github.io/media-downloader/download/"><img src="download/banner.webp" alt="Media Downloader"></a>
 </p>
 
 <p align="center">
   <a href="https://rahimsafi756-droid.github.io/media-downloader/download/#android"><img src="https://img.shields.io/badge/Android-1.13-50cfb7?style=for-the-badge&logo=android&logoColor=white&labelColor=09090d" alt="Android 1.13"></a>
   <a href="https://rahimsafi756-droid.github.io/media-downloader/download/#windows"><img src="https://img.shields.io/badge/Windows-1.13-50cfb7?style=for-the-badge&labelColor=09090d" alt="Windows 1.13"></a>
+  <a href="https://rahimsafi756-droid.github.io/media-downloader/download/#mac"><img src="https://img.shields.io/badge/Mac-1.13-50cfb7?style=for-the-badge&logo=apple&logoColor=white&labelColor=09090d" alt="Mac 1.13"></a>
 </p>
 
 <p align="center">
@@ -55,8 +56,8 @@ Media Downloader speichert Musik und Videos auf deinem Gerät und spielt sie ohn
 | --- | --- | --- | --- |
 | Android | 1.13 | Android 8 oder neuer, ARM-Prozessor | [APK (100 MB)](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.13/Media-Downloader-Android-1.13.apk) |
 | Windows | 1.13 | Windows 10 oder 11, 64 Bit | [Setup (153 MB)](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.13/Media-Downloader-Setup.exe) |
+| Mac | 1.13 | macOS 13.3 oder neuer, Apple-Chip oder Intel | [DMG (141 MB)](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.13/Media-Downloader-Mac.dmg) |
 | iPhone und iPad | | | Coming soon |
-| Mac | | | Coming soon |
 | Linux und Chromebook | | | Coming soon |
 
 ## Installation
@@ -68,6 +69,15 @@ Media Downloader speichert Musik und Videos auf deinem Gerät und spielt sie ohn
 3. „Installieren“ anklicken. Danach öffnet sich die App.
 
 Python, FFmpeg und Node.js sind enthalten. Administratorrechte sind nicht nötig.
+
+### Mac
+
+1. [DMG herunterladen](https://github.com/rahimsafi756-droid/media-downloader/releases/download/v1.13/Media-Downloader-Mac.dmg), öffnen und „Media Downloader“ auf den Ordner „Programme“ ziehen.
+2. Die App im Ordner „Programme“ öffnen. Der Mac meldet beim ersten Mal, dass er sie nicht überprüfen kann, weil sie nicht bei Apple angemeldet ist. Die Meldung mit „Fertig“ schließen.
+3. Unter Systemeinstellungen → Datenschutz & Sicherheit ganz unten auf „Dennoch öffnen“ klicken und bestätigen.
+4. Fragt der Mac nach dem Ordner „Downloads“, erlauben. Dort landen deine Dateien.
+
+Python, FFmpeg und Node.js sind enthalten. Die Mac-App ist neu. Direkte Links zu Musik und Videos sind geprüft, YouTube auf dem Mac noch nicht.
 
 ### Android
 
@@ -86,7 +96,7 @@ Python, FFmpeg und Node.js sind enthalten. Administratorrechte sind nicht nötig
 <details>
 <summary><b>Wie aktualisiere ich die App?</b></summary>
 <br>
-Android: In der App unter Einstellungen auf „Nach Updates suchen“ tippen. Windows: Das neue Setup über die alte Version installieren. Lösche die alte App vorher nicht, damit deine Mediathek erhalten bleibt.
+Android: In der App unter Einstellungen auf „Nach Updates suchen“ tippen. Windows: Das neue Setup über die alte Version installieren. Mac: Die neue App in den Ordner „Programme“ ziehen und die alte ersetzen. Lösche die alte App auf Android und Windows vorher nicht, damit deine Mediathek erhalten bleibt.
 </details>
 
 <details>
@@ -111,4 +121,4 @@ Beschreibe ihn unter <a href="https://github.com/rahimsafi756-droid/media-downlo
 
 Lade nur eigene oder zum Download freigegebene Medien. Beachte die Nutzungsbedingungen der jeweiligen Quelle.
 
-Das Windows-Setup enthält [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org/), [Node.js](https://nodejs.org/) und [Python](https://www.python.org/). Diese Programme stehen unter ihren eigenen Lizenzen.
+Das Windows-Setup und die Mac-App enthalten [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org/), [Node.js](https://nodejs.org/) und [Python](https://www.python.org/). Diese Programme stehen unter ihren eigenen Lizenzen.
