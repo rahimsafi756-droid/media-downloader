@@ -1,1 +1,1 @@
-{"name":"Media Downloader","short_name":"Media","start_url":"./","scope":"./","display":"standalone","theme_color":"#003d37","background_color":"#fcfaf4","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Media Downloader","short_name":"Media","start_url":"./","scope":"./","display":"standalone","theme_color":"#050507","background_color":"#050507","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
